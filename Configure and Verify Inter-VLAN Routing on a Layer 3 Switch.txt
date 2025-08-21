@@ -1,0 +1,122 @@
+############### ACCESS-SW01 ################################
+configure terminal
+interface e0/0
+no shutdown
+duplex full
+description # This interface is Trun port for Core-3650 #
+switchport trunk encapsulation dot1q
+switchport mode trunk
+exit
+do write
+vtp mode client
+vtp domain Cisco.com
+vtp password MG@123
+vtp version 2
+interface e0/1
+description # This interface Access port for Vlan 10 #
+switchport mode access
+switchport access vlan 10
+exit
+interface e0/2
+description # This interface Access port for Vlan 20 #
+switchport mode access
+switchport access vlan 20
+exit
+interface e0/0
+switchport trunk allowed vlan 10,20
+exit
+do write
+############### ACCESS-SW02 ################################
+configure terminal
+interface e0/0
+no shutdown
+duplex full
+description # This interface is Trun port for Core-3650 #
+switchport trunk encapsulation dot1q
+switchport mode trunk
+exit
+do write
+vtp mode client
+vtp domain Cisco.com
+vtp password MG@123
+vtp version 2
+interface e0/1
+description # This interface Access port for Vlan 30 #
+switchport mode access
+switchport access vlan 30
+exit
+interface e0/2
+description # This interface Access port for Vlan 40 #
+switchport mode access
+switchport access vlan 40
+exit
+interface e0/0
+switchport trunk allowed vlan 30,40
+exit
+do write
+############### Core-3650 ################################
+configure terminal
+interface e0/1
+no shutdown
+duplex full
+description # This interface is Trunk Port #
+switchport trunk encapsulation dot1q
+switchport mode trunk
+exit
+interface e0/0
+no shutdown
+duplex full
+description # This interface Connect to Cisco-4221 #
+no switchport
+ip address 10.1.13.1 255.255.255.252
+exit
+vtp mode server
+vtp domain Cisco.com
+vtp password MG@123
+vtp version 2
+vlan 10
+name HR-Department
+exit
+vlan 20
+name Sales-Department
+exit
+do write
+interface vlan 10
+no shutdown
+ip address 10.2.50.1 255.255.255.0
+exit
+interface vlan 20
+no shutdown
+ip address 10.2.60.1 255.255.255.0
+exit
+do write
+############### Core-2960 ################################
+configure terminal
+interface e0/1
+no shutdown
+duplex full
+description # This interface is Trunk Port #
+switchport trunk encapsulation dot1q
+switchport mode trunk
+exit
+vtp mode server
+vtp domain Cisco.com
+vtp password MG@123
+vtp version 2
+vlan 30
+name Markting-Department
+exit
+vlan 40
+name ICT-Department
+exit
+do write
+interface vlan 30
+no shutdown
+ip address 10.2.75.1 255.255.255.0
+exit
+interface vlan 40
+no shutdown
+ip address 10.2.80.1 255.255.255.0
+exit
+do write
+

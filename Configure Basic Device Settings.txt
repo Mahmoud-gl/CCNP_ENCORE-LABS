@@ -1,0 +1,30 @@
+enable
+configure terminal
+hostname R-4221
+enable password cisco
+enable secret MG@123
+banner motd $
+#########################
+UNAUTHORIZED ACCESS
+#########################
+$
+service password-encryption
+ip domain-name Cisco.com
+username Admin password MG@123
+line console 0
+password MG@123
+login
+logging synchronous
+exec-timeout 10 0
+exit
+crypto key generate rsa
+1024
+ip ssh version 2
+line vty 0 4
+login local
+logging synchronous
+exec-timeout 10 0
+transport input ssh
+exit
+do write
+
