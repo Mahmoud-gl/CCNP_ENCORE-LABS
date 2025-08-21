@@ -1,0 +1,18 @@
+Background / Scenario
+The methods used to move packets and frames from one interface to the next has changed over the years.
+In this lab you will configure Inter-VLAN Routing in its various forms and then examine the different tables used in making forwarding decisions.
+Note: This lab is an exercise in configuring and verifying various methods of Inter-VLAN routing and does not reflect networking best practices.
+Note: The routers and switches used with CCNP hands-on labs are Cisco 4221 and Cisco 3650, both with Cisco IOS XE Release 16.9.4 (universalk9 image).
+Other routers and Cisco IOS versions can be used. Depending on the model and Cisco IOS version, the commands available and the output produced might vary from what is shown in the labs.
+Note: Ensure that the routers and switches have been erased and have no startup configurations. If you are unsure contact your instructor.
+Objectives
+Part 1: Build the Network and Configure Basic Device Settings
+Part 2: Configure and Verify Inter-VLAN Routing on a Layer 3 Switch
+Part 3: Configure and Verify Router-based Inter-VLAN Routing
+Part 4: Examine CAM and CEF Details.
+Required Resources
+• 2 Routers (Cisco 4221 with Cisco IOS XE Release 16.9.4 universal image or comparable)
+• 2 Switches (Cisco 3650 with Cisco IOS XE Release 16.9.4 universal image or comparable)
+• 4 PCs (PC with terminal emulation program, such as Tera Term)
+• Console cables to configure the Cisco IOS devices via the console ports
+• Ethernet and serial cables as shown in the topology
